@@ -13,7 +13,7 @@ export default function Header({
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 bg-brand-navy text-white shadow-[0_10px_24px_rgba(9,27,68,0.18)]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 xl:px-8 flex items-center gap-4 h-[72px]">
+      <div className="mx-auto flex h-[72px] max-w-[1680px] items-center gap-4 px-3 sm:px-4 xl:px-5 2xl:px-6">
         <button
           type="button"
           onClick={() => onScrollTo?.('inicio')}

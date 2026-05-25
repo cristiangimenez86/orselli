@@ -17,6 +17,8 @@ const IVA_RATE = 0.21
 
 export default function CartSidebar({
   cartItems = [],
+  shouldIssueInvoice = false,
+  onInvoiceChange,
   onIncrement,
   onDecrement,
   onRemove,
@@ -45,6 +47,7 @@ export default function CartSidebar({
     `Subtotal: ${formatARS(subtotal)}`,
     `IVA 21%: ${formatARS(iva)}`,
     `Total: ${formatARS(total)}`,
+    `Emitir factura: ${shouldIssueInvoice ? 'Si' : 'No'}`,
     'Gracias.',
   ].join('\n')
   const whatsappHref = `https://wa.me/5493402525880?text=${encodeURIComponent(whatsappMessage)}`
@@ -179,6 +182,24 @@ export default function CartSidebar({
         </span>
       </div>
 
+      <label className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-4 py-3">
+        <span className="text-[13px] font-bold text-slate-700">
+          Emitir factura
+        </span>
+        <input
+          type="checkbox"
+          checked={shouldIssueInvoice}
+          onChange={(event) => onInvoiceChange?.(event.target.checked)}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand-green
+                     after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow-sm
+                     after:transition-transform peer-checked:after:translate-x-5"
+        />
+      </label>
+
       <div className="mt-4">
         <a
           href={items.length > 0 ? whatsappHref : undefined}
@@ -199,6 +220,8 @@ export default function CartSidebar({
 
 type CartSidebarProps = {
   cartItems?: CartItem[]
+  shouldIssueInvoice?: boolean
+  onInvoiceChange?: (shouldIssueInvoice: boolean) => void
   onIncrement?: (productId: string) => void
   onDecrement?: (productId: string) => void
   onRemove?: (productId: string) => void

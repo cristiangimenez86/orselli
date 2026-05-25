@@ -7,7 +7,7 @@ export default function Hero() {
       <img
         src="/assets/hero-real-products-ai.png?v=1"
         alt=""
-        className="absolute inset-x-0 bottom-0 h-[235px] w-full object-cover object-[76%_center] sm:inset-y-0 sm:right-[-56px] sm:left-auto sm:h-full sm:w-[calc(100%+56px)] sm:object-center"
+        className="absolute inset-x-0 bottom-0 h-[235px] w-full object-cover object-[76%_center] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:w-[76%] sm:object-cover sm:object-right"
         draggable="false"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,16,43,0.98)_0%,rgba(7,27,73,0.94)_52%,rgba(7,27,73,0.42)_78%,rgba(7,27,73,0.08)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,16,43,0.98)_0%,rgba(7,27,73,0.92)_43%,rgba(7,27,73,0.32)_68%,rgba(7,27,73,0.02)_100%)]" />

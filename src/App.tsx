@@ -6,7 +6,6 @@ import CartSidebar from './components/CartSidebar'
 import FeaturesStrip from './components/FeaturesStrip'
 import {
   MAX_CART_QUANTITY,
-  SAMPLE_CART,
   type CartItem,
   type Product,
 } from './data/products'
@@ -17,12 +16,13 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const saved = window.localStorage.getItem(CART_STORAGE_KEY)
-      return saved ? JSON.parse(saved) as CartItem[] : SAMPLE_CART
+      return saved ? JSON.parse(saved) as CartItem[] : []
     } catch {
-      return SAMPLE_CART
+      return []
     }
   })
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [shouldIssueInvoice, setShouldIssueInvoice] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
 
   const cartCount = useMemo(
@@ -136,13 +136,14 @@ export default function App() {
       )}
 
       <main className="flex-1">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 xl:px-8 pt-5 pb-10">
-          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-5 xl:gap-6">
+        <div className="mx-auto max-w-[1680px] px-3 pt-5 pb-10 sm:px-4 xl:px-5 2xl:px-6">
+          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_380px] gap-4 xl:gap-5">
             <div className="space-y-4 min-w-0">
               <Hero />
               <ProductGrid
                 cartQuantityByProduct={cartQuantityByProduct}
                 onSelectProduct={handleAddProduct}
+                onDeselectProduct={(product) => handleDecrementItem(product.id)}
               />
               <FeaturesStrip />
             </div>
@@ -150,6 +151,8 @@ export default function App() {
             <div className="hidden xl:block xl:pt-0">
               <CartSidebar
                 cartItems={cartItems}
+                shouldIssueInvoice={shouldIssueInvoice}
+                onInvoiceChange={setShouldIssueInvoice}
                 onIncrement={handleIncrementItem}
                 onDecrement={handleDecrementItem}
                 onRemove={handleRemoveItem}
@@ -180,6 +183,8 @@ export default function App() {
             </div>
             <CartSidebar
               cartItems={cartItems}
+              shouldIssueInvoice={shouldIssueInvoice}
+              onInvoiceChange={setShouldIssueInvoice}
               onIncrement={handleIncrementItem}
               onDecrement={handleDecrementItem}
               onRemove={handleRemoveItem}

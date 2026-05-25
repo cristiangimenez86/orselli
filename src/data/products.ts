@@ -46,15 +46,25 @@ export type CartItem = {
 export const MAX_CART_QUANTITY = 30
 export const MIN_ORDER_TOTAL = 8000
 
+const BOX_6_PACK = 'Caja x 6 u.'
+
 const getUnitsPerBox = (pack: string): number => {
   const match = pack.match(/x\s*(\d+)/i)
   return match ? Number(match[1]) : 1
 }
 
-const withBoxPrice = <T extends Omit<Product, 'boxPrice'>>(product: T): Product => ({
-  ...product,
-  boxPrice: product.unitPrice * getUnitsPerBox(product.pack),
-})
+const usesSixUnitBox = (product: Omit<Product, 'boxPrice'>): boolean =>
+  product.size === '800g' || /parriller[ao]/i.test(product.name)
+
+const withBoxPrice = <T extends Omit<Product, 'boxPrice'>>(product: T): Product => {
+  const pack = usesSixUnitBox(product) ? BOX_6_PACK : product.pack
+
+  return {
+    ...product,
+    pack,
+    boxPrice: product.unitPrice * getUnitsPerBox(pack),
+  }
+}
 
 export const CATEGORIES: Category[] = [
   { id: 'todos',       label: 'Todos',       accent: 'bg-brand-navy' },
@@ -74,9 +84,22 @@ export const PRODUCTS: Product[] = [
     note: 'Picor intenso',
     category: 'salsas',
     badge: { label: 'MAYOR VENTA', variant: 'mayor' },
-    image: '/assets/products-retouched/product-04.png',
-    realPhoto: '/assets/products-retouched/product-04.png',
-    thumb: '/assets/products-retouched/product-04.png',
+    image: '/assets/products/4.png',
+    realPhoto: '/assets/products/4.png',
+    thumb: '/assets/products/4.png',
+  }),
+  withBoxPrice({
+    id: 'salsa-picante-500',
+    name: 'Salsa Picante',
+    size: '500g',
+    unitPrice: 1850,
+    pack: 'Caja x 12 u.',
+    note: 'Picor intenso',
+    category: 'salsas',
+    badge: { label: 'PICANTE', variant: 'picante' },
+    image: '/assets/products/4.png',
+    realPhoto: '/assets/products/4.png',
+    thumb: '/assets/products/4.png',
   }),
   withBoxPrice({
     id: 'aji-en-aceite-330',
@@ -87,9 +110,22 @@ export const PRODUCTS: Product[] = [
     note: 'En aceite',
     category: 'ajies',
     badge: { label: 'PICANTE', variant: 'picante' },
-    image: '/assets/products-retouched/product-14.png',
-    realPhoto: '/assets/products-retouched/product-14.png',
-    thumb: '/assets/products-retouched/product-14.png',
+    image: '/assets/products/14.png',
+    realPhoto: '/assets/products/14.png',
+    thumb: '/assets/products/14.png',
+  }),
+  withBoxPrice({
+    id: 'aji-en-aceite-800',
+    name: 'Ají en Aceite',
+    size: '800g',
+    unitPrice: 3650,
+    pack: 'Caja x 6 u.',
+    note: 'En aceite',
+    category: 'ajies',
+    badge: { label: 'PICANTE', variant: 'picante' },
+    image: '/assets/products/14.png',
+    realPhoto: '/assets/products/14.png',
+    thumb: '/assets/products/14.png',
   }),
   withBoxPrice({
     id: 'morrones-vinagre-330',
@@ -100,8 +136,8 @@ export const PRODUCTS: Product[] = [
     note: 'En vinagre',
     category: 'encurtidos',
     badge: { label: 'CLÁSICO', variant: 'clasico' },
-    image: '/assets/products-retouched/product-08.png',
-    realPhoto: '/assets/products-retouched/product-08.png',
+    image: '/assets/products/8.png',
+    realPhoto: '/assets/products/8.png',
   }),
   withBoxPrice({
     id: 'ajies-rojos-330',
@@ -112,8 +148,8 @@ export const PRODUCTS: Product[] = [
     note: 'Ají rojo',
     category: 'ajies',
     badge: { label: 'PICANTE', variant: 'picante' },
-    image: '/assets/products-retouched/product-10.png',
-    realPhoto: '/assets/products-retouched/product-10.png',
+    image: '/assets/products/10.png',
+    realPhoto: '/assets/products/10.png',
   }),
   withBoxPrice({
     id: 'salsa-kitucho-500',
@@ -124,8 +160,8 @@ export const PRODUCTS: Product[] = [
     note: 'Formato familiar',
     category: 'salsas',
     badge: { label: 'PICANTE', variant: 'picante' },
-    image: '/assets/products-retouched/product-05.png',
-    realPhoto: '/assets/products-retouched/product-05.png',
+    image: '/assets/products/5.png',
+    realPhoto: '/assets/products/5.png',
   }),
   withBoxPrice({
     id: 'berenjenas-aceite-330',
@@ -136,9 +172,22 @@ export const PRODUCTS: Product[] = [
     note: 'Aceite y vinagre',
     category: 'encurtidos',
     badge: { label: 'CLÁSICO', variant: 'clasico' },
-    image: '/assets/products-retouched/product-15.png',
-    realPhoto: '/assets/products-retouched/product-15.png',
-    thumb: '/assets/products-retouched/product-15.png',
+    image: '/assets/products/15.png',
+    realPhoto: '/assets/products/15.png',
+    thumb: '/assets/products/15.png',
+  }),
+  withBoxPrice({
+    id: 'berenjenas-aceite-800',
+    name: 'Berenjena',
+    size: '800g',
+    unitPrice: 3950,
+    pack: 'Caja x 6 u.',
+    note: 'Aceite y vinagre',
+    category: 'encurtidos',
+    badge: { label: 'CLÁSICO', variant: 'clasico' },
+    image: '/assets/products/15.png',
+    realPhoto: '/assets/products/15.png',
+    thumb: '/assets/products/15.png',
   }),
   withBoxPrice({
     id: 'ajies-vinagre-330',
@@ -149,8 +198,8 @@ export const PRODUCTS: Product[] = [
     note: 'Suave',
     category: 'ajies',
     badge: { label: 'SUAVE', variant: 'suave' },
-    image: '/assets/products-retouched/product-07.png',
-    realPhoto: '/assets/products-retouched/product-07.png',
+    image: '/assets/products/7.png',
+    realPhoto: '/assets/products/7.png',
   }),
   withBoxPrice({
     id: 'condimento-parrillero-330',
@@ -161,8 +210,8 @@ export const PRODUCTS: Product[] = [
     note: 'Parrilla',
     category: 'condimentos',
     badge: { label: 'PARRILLA', variant: 'parrilla' },
-    image: '/assets/products-retouched/product-06.png',
-    realPhoto: '/assets/products-retouched/product-06.png',
+    image: '/assets/products/6.png',
+    realPhoto: '/assets/products/6.png',
   }),
   withBoxPrice({
     id: 'tomates-triturados-500',
@@ -173,8 +222,20 @@ export const PRODUCTS: Product[] = [
     note: 'Para cocina',
     category: 'salsas',
     badge: { label: 'CLÁSICO', variant: 'clasico' },
-    image: '/assets/products-retouched/product-02.png',
-    realPhoto: '/assets/products-retouched/product-02.png',
+    image: '/assets/products/2.png',
+    realPhoto: '/assets/products/2.png',
+  }),
+  withBoxPrice({
+    id: 'tomates-triturados-1000',
+    name: 'Tomates Triturados',
+    size: '1000g',
+    unitPrice: 3490,
+    pack: 'Caja x 6 u.',
+    note: 'Para cocina',
+    category: 'salsas',
+    badge: { label: 'CLÁSICO', variant: 'clasico' },
+    image: '/assets/products/2.png',
+    realPhoto: '/assets/products/2.png',
   }),
   withBoxPrice({
     id: 'salsa-tomate-1000',
@@ -184,8 +245,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 6 u.',
     note: 'Formato grande',
     category: 'salsas',
-    image: '/assets/products-retouched/product-03.png',
-    realPhoto: '/assets/products-retouched/product-03.png',
+    image: '/assets/products/3.png',
+    realPhoto: '/assets/products/3.png',
+  }),
+  withBoxPrice({
+    id: 'salsa-tomate-500',
+    name: 'Salsa de Tomate',
+    size: '500g',
+    unitPrice: 2850,
+    pack: 'Caja x 12 u.',
+    note: 'Formato mediano',
+    category: 'salsas',
+    image: '/assets/products/3.png',
+    realPhoto: '/assets/products/3.png',
   }),
   withBoxPrice({
     id: 'aceitunas-negras-330',
@@ -195,8 +267,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'En salmuera',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-01.png',
-    realPhoto: '/assets/products-retouched/product-01.png',
+    image: '/assets/products/1.png',
+    realPhoto: '/assets/products/1.png',
+  }),
+  withBoxPrice({
+    id: 'aceitunas-negras-800',
+    name: 'Aceitunas Negras',
+    size: '800g',
+    unitPrice: 5750,
+    pack: 'Caja x 6 u.',
+    note: 'En salmuera',
+    category: 'encurtidos',
+    image: '/assets/products/1.png',
+    realPhoto: '/assets/products/1.png',
   }),
   withBoxPrice({
     id: 'kituchos-aceite-330',
@@ -207,8 +290,8 @@ export const PRODUCTS: Product[] = [
     note: 'Ají rojo',
     category: 'ajies',
     badge: { label: 'PICANTE', variant: 'picante' },
-    image: '/assets/products-retouched/product-09.png',
-    realPhoto: '/assets/products-retouched/product-09.png',
+    image: '/assets/products/9.png',
+    realPhoto: '/assets/products/9.png',
   }),
   withBoxPrice({
     id: 'pickles-mixtos-330',
@@ -219,8 +302,20 @@ export const PRODUCTS: Product[] = [
     note: 'En vinagre',
     category: 'encurtidos',
     badge: { label: 'CLÁSICO', variant: 'clasico' },
-    image: '/assets/products-retouched/product-11.png',
-    realPhoto: '/assets/products-retouched/product-11.png',
+    image: '/assets/products/11.png',
+    realPhoto: '/assets/products/11.png',
+  }),
+  withBoxPrice({
+    id: 'pickles-mixtos-800',
+    name: 'Pickles Mixtos',
+    size: '800g',
+    unitPrice: 4650,
+    pack: 'Caja x 6 u.',
+    note: 'En vinagre',
+    category: 'encurtidos',
+    badge: { label: 'CLÁSICO', variant: 'clasico' },
+    image: '/assets/products/11.png',
+    realPhoto: '/assets/products/11.png',
   }),
   withBoxPrice({
     id: 'salsa-criolla-330',
@@ -231,8 +326,8 @@ export const PRODUCTS: Product[] = [
     note: 'Morrones en vinagre',
     category: 'condimentos',
     badge: { label: 'CRIOLLA', variant: 'parrilla' },
-    image: '/assets/products-retouched/product-12.png',
-    realPhoto: '/assets/products-retouched/product-12.png',
+    image: '/assets/products/12.png',
+    realPhoto: '/assets/products/12.png',
   }),
   withBoxPrice({
     id: 'antipasto-vegetal-330',
@@ -242,8 +337,8 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'Mix vegetal',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-13.png',
-    realPhoto: '/assets/products-retouched/product-13.png',
+    image: '/assets/products/13.png',
+    realPhoto: '/assets/products/13.png',
   }),
   withBoxPrice({
     id: 'aceitunas-rellenas-330',
@@ -253,8 +348,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'Con morrón',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-16.png',
-    realPhoto: '/assets/products-retouched/product-16.png',
+    image: '/assets/products/16.png',
+    realPhoto: '/assets/products/16.png',
+  }),
+  withBoxPrice({
+    id: 'aceitunas-rellenas-800',
+    name: 'Aceitunas Verdes Rellenas',
+    size: '800g',
+    unitPrice: 5980,
+    pack: 'Caja x 6 u.',
+    note: 'Con morrón',
+    category: 'encurtidos',
+    image: '/assets/products/16.png',
+    realPhoto: '/assets/products/16.png',
   }),
   withBoxPrice({
     id: 'aceitunas-descarozadas-330',
@@ -264,8 +370,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'Sin carozo',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-17.png',
-    realPhoto: '/assets/products-retouched/product-17.png',
+    image: '/assets/products/17.png',
+    realPhoto: '/assets/products/17.png',
+  }),
+  withBoxPrice({
+    id: 'aceitunas-descarozadas-800',
+    name: 'Aceitunas Verdes Descarozadas',
+    size: '800g',
+    unitPrice: 5890,
+    pack: 'Caja x 6 u.',
+    note: 'Sin carozo',
+    category: 'encurtidos',
+    image: '/assets/products/17.png',
+    realPhoto: '/assets/products/17.png',
   }),
   withBoxPrice({
     id: 'aceitunas-verdes-330',
@@ -275,8 +392,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'En salmuera',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-18.png',
-    realPhoto: '/assets/products-retouched/product-18.png',
+    image: '/assets/products/18.png',
+    realPhoto: '/assets/products/18.png',
+  }),
+  withBoxPrice({
+    id: 'aceitunas-verdes-800',
+    name: 'Aceitunas Verdes',
+    size: '800g',
+    unitPrice: 5650,
+    pack: 'Caja x 6 u.',
+    note: 'En salmuera',
+    category: 'encurtidos',
+    image: '/assets/products/18.png',
+    realPhoto: '/assets/products/18.png',
   }),
   withBoxPrice({
     id: 'aceitunas-fileteadas-330',
@@ -286,8 +414,19 @@ export const PRODUCTS: Product[] = [
     pack: 'Caja x 12 u.',
     note: 'Fileteadas',
     category: 'encurtidos',
-    image: '/assets/products-retouched/product-19.png',
-    realPhoto: '/assets/products-retouched/product-19.png',
+    image: '/assets/products/19.png',
+    realPhoto: '/assets/products/19.png',
+  }),
+  withBoxPrice({
+    id: 'aceitunas-fileteadas-800',
+    name: 'Aceitunas Verdes Fileteadas',
+    size: '800g',
+    unitPrice: 6250,
+    pack: 'Caja x 6 u.',
+    note: 'Fileteadas',
+    category: 'encurtidos',
+    image: '/assets/products/19.png',
+    realPhoto: '/assets/products/19.png',
   }),
 ]
 
@@ -301,6 +440,6 @@ export const SAMPLE_CART: CartItem[] = [
 export const formatARS = (value: number): string =>
   'ARS ' +
   new Intl.NumberFormat('es-AR', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   }).format(value)

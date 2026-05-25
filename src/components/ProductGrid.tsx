@@ -15,11 +15,13 @@ const normalizeText = (value: string) =>
 type ProductGridProps = {
   cartQuantityByProduct?: Record<string, number>
   onSelectProduct?: (product: Product) => void
+  onDeselectProduct?: (product: Product) => void
 }
 
 export default function ProductGrid({
   cartQuantityByProduct = {},
   onSelectProduct,
+  onDeselectProduct,
 }: ProductGridProps) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<CategoryId>('todos')
@@ -75,13 +77,14 @@ export default function ProductGrid({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3 2xl:gap-4">
           {visible.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               quantityInCart={cartQuantityByProduct[product.id] ?? 0}
-              onSelect={onSelectProduct}
+              onAdd={onSelectProduct}
+              onRemove={onDeselectProduct}
             />
           ))}
         </div>
