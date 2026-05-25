@@ -92,11 +92,12 @@ export default function ProductCard({
           <h3 className="text-[15px] font-bold leading-tight text-slate-900">
             {product.name}
           </h3>
+          <p className="mt-1 text-[15px] font-extrabold leading-tight text-brand-navy">
+            {product.size}
+          </p>
         </div>
 
-        <p className="my-3 flex flex-wrap items-center gap-2 text-[12px] text-slate-500">
-          <span>{product.size}</span>
-          <span className="h-1 w-1 rounded-full bg-slate-300" />
+        <p className="my-3 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-slate-500">
           <span>{product.pack}</span>
         </p>
 
